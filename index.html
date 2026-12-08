@@ -26,7 +26,7 @@
           <span>Student <strong>Buddy</strong></span>
         </a>
 
-        <div class="nav-links">
+        <div class="nav-links" id="nav-links">
           <a href="#home">Home</a>
           <a href="#taken">Taken</a>
           <a href="#studietips">Studietips</a>
@@ -44,6 +44,19 @@
             <path
               d="M20.2 15.1A8.2 8.2 0 0 1 8.9 3.8 8.2 8.2 0 1 0 20.2 15.1Z"
             />
+          </svg>
+        </button>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Menu openen"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
       </nav>
@@ -94,11 +107,59 @@
             <div><strong>Focusmoment</strong><small>25 minuten</small></div>
           </article>
           <article class="progress-card">
-            <span class="progress-ring"><span>0%</span></span>
+            <span class="progress-ring"><span id="hero-percent">0%</span></span>
             <div>
-              <strong>Lekker bezig</strong><small>0 van 0 taken afgerond</small>
+              <strong>Lekker bezig</strong><small id="hero-progress">0 van 0 taken afgerond</small>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section class="section" id="taken">
+        <div class="container">
+          <div class="section-heading split-heading">
+            <div>
+              <p class="kicker">Jouw planning</p>
+              <h2>Vandaag op je lijst</h2>
+            </div>
+            <span class="badge" id="task-count">0/0 afgerond</span>
+          </div>
+
+          <div class="planner-grid">
+            <div class="task-panel">
+              <form class="task-form" id="task-form">
+                <label class="visually-hidden" for="task-input">Nieuwe taak</label>
+                <input
+                  id="task-input"
+                  type="text"
+                  placeholder="Wat wil je vandaag doen?"
+                  maxlength="120"
+                  autocomplete="off"
+                  required
+                />
+                <button class="button button-primary" type="submit">
+                  <span aria-hidden="true">+</span> Toevoegen
+                </button>
+              </form>
+              <ul class="task-list" id="task-list"></ul>
+              <p class="task-empty" id="task-empty">
+                Nog geen taken. Voeg hierboven je eerste taak toe.
+              </p>
+            </div>
+
+            <div class="timer-card">
+              <p class="kicker">Focus timer</p>
+              <p class="timer-display" id="timer-display" aria-live="polite">25:00</p>
+              <p class="timer-text" id="timer-text">Klaar voor een productief focusblok?</p>
+              <button class="timer-start" id="timer-start" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>
+                <span>Start 25 min</span>
+              </button>
+              <button class="timer-reset" id="timer-reset" type="button">
+                Opnieuw instellen
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -195,6 +256,65 @@
                 Sta bewust stil bij wat af is. Dat geeft motivatie om aan je
                 volgende taak te beginnen.
               </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ontspanning">
+        <div class="container">
+          <div class="section-heading centered">
+            <p class="kicker">Even ontspannen</p>
+            <h2>Neem een rustmoment</h2>
+            <p>Korte oefeningen om stress te verminderen tussen het studeren door.</p>
+          </div>
+          <div class="tips-grid">
+            <article class="info-card">
+              <span class="card-icon blue">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7" />
+                </svg>
+              </span>
+              <small>2 minuten</small>
+              <h3>Box-ademhaling</h3>
+              <ol class="steps">
+                <li>Adem 4 tellen rustig in door je neus.</li>
+                <li>Houd je adem 4 tellen vast.</li>
+                <li>Adem 4 tellen langzaam uit door je mond.</li>
+                <li>Wacht 4 tellen en herhaal dit 5 keer.</li>
+              </ol>
+            </article>
+            <article class="info-card">
+              <span class="card-icon green">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="5" r="2" />
+                  <path d="M12 7v6M8 21l4-8 4 8M6 10h12" />
+                </svg>
+              </span>
+              <small>3 minuten</small>
+              <h3>Nek en schouders losmaken</h3>
+              <ol class="steps">
+                <li>Trek je schouders op naar je oren en laat ze zakken.</li>
+                <li>Draai je schouders 5 keer naar achteren.</li>
+                <li>Kantel je hoofd rustig naar links en rechts.</li>
+                <li>Houd elke kant 15 seconden vast.</li>
+              </ol>
+            </article>
+            <article class="info-card">
+              <span class="card-icon purple">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </span>
+              <small>3 minuten</small>
+              <h3>5-4-3-2-1 grounding</h3>
+              <ol class="steps">
+                <li>Benoem 5 dingen die je ziet.</li>
+                <li>Benoem 4 dingen die je voelt.</li>
+                <li>Benoem 3 dingen die je hoort.</li>
+                <li>Benoem 2 dingen die je ruikt en 1 die je proeft.</li>
+              </ol>
             </article>
           </div>
         </div>
