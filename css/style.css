@@ -108,7 +108,8 @@ svg {
     color: var(--green);
 }
 
-.theme-toggle {
+.theme-toggle,
+.menu-toggle {
     width: 47px;
     height: 47px;
     display: grid;
@@ -122,17 +123,23 @@ svg {
     transition: background .2s ease, transform .2s ease;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.menu-toggle:hover {
     transform: translateY(-2px);
 }
 
-.moon-icon {
+.moon-icon,
+.menu-toggle svg {
     width: 21px;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 1.7;
+}
+
+.menu-toggle {
+    display: none;
 }
 
 /* ---------- Hero ---------- */
@@ -526,6 +533,20 @@ h2 {
         justify-content: space-between;
         margin: 0;
         overflow-x: auto;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        overflow-x: visible;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: grid;
     }
 
     .nav-links a {
