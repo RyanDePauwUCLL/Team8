@@ -122,3 +122,50 @@ timerReset.addEventListener("click", () => {
     timerStartLabel.textContent = "Start 25 min";
     timerText.textContent = "Klaar voor een productief focusblok?";
 });
+
+// ---------- Contact ----------
+// shortcut: prototype only confirms locally, nothing is sent; hook up a backend/form service to really deliver messages.
+
+const contactForm = document.querySelector("#contact-form");
+const contactSuccess = document.querySelector("#contact-success");
+const contactFields = [
+    { input: document.querySelector("#contact-name"), empty: "Vul je naam in." },
+    { input: document.querySelector("#contact-email"), empty: "Vul je e-mailadres in.", invalid: "Vul een geldig e-mailadres in." },
+    { input: document.querySelector("#contact-message"), empty: "Schrijf een bericht." },
+];
+
+function validateField({ input, empty, invalid }) {
+    const error = document.querySelector(`#${input.id}-error`);
+    let message = "";
+
+    if (!input.value.trim()) message = empty;
+    else if (!input.checkValidity()) message = invalid;
+
+    error.textContent = message;
+    input.setAttribute("aria-invalid", String(Boolean(message)));
+    return !message;
+}
+
+contactFields.forEach((field) => {
+    field.input.addEventListener("input", () => {
+        if (field.input.getAttribute("aria-invalid") === "true") validateField(field);
+    });
+});
+
+contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const results = contactFields.map(validateField);
+    const firstInvalid = contactFields[results.indexOf(false)];
+
+    if (firstInvalid) {
+        contactSuccess.hidden = true;
+        firstInvalid.input.focus();
+        return;
+    }
+
+    const name = contactFields[0].input.value.trim();
+    contactSuccess.textContent = `Bedankt ${name}! Je bericht is succesvol verzonden.`;
+    contactSuccess.hidden = false;
+    contactForm.reset();
+    contactFields.forEach(({ input }) => input.removeAttribute("aria-invalid"));
+});
